@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cab Driver Trip Entry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .icon-container {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #e6b800 0%, #ff6b00 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            box-shadow: 0 10px 25px rgba(230, 184, 0, 0.4);
+        }
+
+        .icon-container i {
+            font-size: 35px;
+            color: white;
+        }
+
+        .header h2 {
+            color: #fff;
+            font-size: 22px;
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 13px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 12px;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px 12px 42px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #fff;
+            font-family: inherit;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #e6b800;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #e6b800 0%, #ff6b00 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+
+        .trip-list {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 10px;
+            max-height: 120px;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+
+        .trip-list ul {
+            list-style: none;
+            color: #fff;
+            font-size: 13px;
+        }
+
+        .trip-list li {
+            padding: 4px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .show {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        .success {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+            border: 1px solid #22c55e;
+        }
+
+        .error {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid #ef4444;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <div class="icon-container"><i class="fas fa-taxi"></i></div>
+                <h2>Trip Entry</h2>
+                <p>Record your daily kilometers</p>
+            </div>
+
+            <form id="tripForm">
+                <div class="form-group">
+                    <label>DATE</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-calendar-alt"></i>
+                        <input type="date" id="trip_date" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>CAB NO / DRIVER NAME</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-id-card"></i>
+                        <input type="text" id="cab_or_driver" placeholder="Driver name or Plate #" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label id="trip_label">TRIP 1 KM</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-road"></i>
+                        <input type="number" id="trip_km" step="0.1" placeholder="Enter KM">
+                    </div>
+                    <button type="button" id="add_trip_btn" class="btn-secondary">
+                        <i class="fas fa-plus"></i> Add Trip
+                    </button>
+                    <div class="trip-list">
+                        <ul id="trip_items">
+                            <li>No trips added.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>TOTAL KILOMETERS</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-calculator"></i>
+                        <input type="number" id="total_km" readonly placeholder="0.0">
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn-submit">
+                    <i class="fas fa-paper-plane"></i> Final Submit
+                </button>
+            </form>
+            <div id="message" class="success-message"></div>
+        </div>
+    </div>
+
+    <script>
+        // 1. APNA GOOGLE SCRIPT URL YAHA PASTE KAREIN
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbz9DVEjqtpQWYAjkbEs5EQ3tuSS4uQMMwRvd1U_QdXq7y8Yr_RG4ed7jryQG-gFXZq_CQ/exec';
+
+        const trips = [];
+        document.getElementById('trip_date').valueAsDate = new Date();
+
+        function updateUI() {
+            const list = document.getElementById('trip_items');
+            const totalField = document.getElementById('total_km');
+            const label = document.getElementById('trip_label');
+
+            const total = trips.reduce((a, b) => a + b, 0);
+            totalField.value = trips.length ? total.toFixed(1) : '';
+            label.innerText = `TRIP ${trips.length + 1} KM`;
+
+            list.innerHTML = trips.length
+                ? trips.map((km, i) => `<li>Trip ${i + 1}: ${km} KM</li>`).join('')
+                : '<li>No trips added.</li>';
+        }
+
+        document.getElementById('add_trip_btn').addEventListener('click', () => {
+            const kmInput = document.getElementById('trip_km');
+            const val = parseFloat(kmInput.value);
+            if (val > 0) {
+                trips.push(val);
+                kmInput.value = '';
+                updateUI();
+            } else {
+                alert("Please enter a valid KM value.");
+            }
+        });
+
+        document.getElementById('tripForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const msg = document.getElementById('message');
+            const btn = document.getElementById('submitBtn');
+
+            if (trips.length === 0) {
+                msg.className = 'success-message show error';
+                msg.innerHTML = 'Add at least one trip first!';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+
+            const formData = {
+                trip_date: document.getElementById('trip_date').value,
+                cab_or_driver: document.getElementById('cab_or_driver').value,
+                trips_km: trips,
+                total_km: document.getElementById('total_km').value
+            };
+
+            // FIX: Removed 'no-cors' to allow data transmission
+            fetch(scriptURL, {
+                method: 'POST',
+                mode: 'cors',
+                body: JSON.stringify(formData)
+            })
+                .then(response => {
+                    msg.className = 'success-message show success';
+                    msg.innerHTML = '✅ Data saved successfully!';
+                    document.getElementById('tripForm').reset();
+                    document.getElementById('trip_date').valueAsDate = new Date();
+                    trips.length = 0;
+                    updateUI();
+                })
+                .catch(error => {
+                    console.error('Error!', error.message);
+                    msg.className = 'success-message show error';
+                    msg.innerHTML = '❌ Error saving data. Try again.';
+                })
+                .finally(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-paper-plane"></i> Final Submit';
+                    setTimeout(() => msg.classList.remove('show'), 5000);
+                });
+        });
+    </script>
+</body>
+
+</html>
